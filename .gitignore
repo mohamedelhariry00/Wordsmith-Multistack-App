@@ -1,26 +1,58 @@
+############################
 # Terraform
-**/.terraform/*
+############################
+.terraform/
+.terraform.lock.hcl
+
 *.tfstate
 *.tfstate.*
+*.tfstate.backup
+
 crash.log
+crash.*.log
+
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
+.terraformrc
+terraform.rc
+
+# Keep example variables file
+*.tfvars
+!terraform.tfvars.example
+
+
+############################
 # Node
+############################
 node_modules/
 
-# Env
+
+############################
+# Environment variables
+############################
 .env
 .env.*
 
+
+############################
 # Logs
+############################
 *.log
 
-# OS
+
+############################
+# OS files
+############################
 .DS_Store
 Thumbs.db
 
-# VSCode
+
+############################
+# Editors / IDEs
+############################
 .vscode/
+.idea/
+*.swp
