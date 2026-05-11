@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: wordsmith
+  labels:
+    app: web
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        tier: frontend
+    spec:
+      containers:
+        - name: web
+          image: dockersamples/wordsmith-web:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 5
+---
+# ──────────────────────────────────────────────────────
+# Service: LoadBalancer → AWS will create a Classic ELB
+# This is how users reach the app from the internet
+# ──────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: wordsmith
+  annotations:
+    # Tell AWS to create a Network Load Balancer (cheaper + faster than ALB)
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
